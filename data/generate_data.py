@@ -81,11 +81,11 @@ def generate():
         "churned":            churned,
     })
 
-    Path("data").mkdir(exist_ok=True)
-    df.to_csv("data/customers.csv", index=False)
+    out_dir = Path(__file__).resolve().parent
+    df.to_csv(out_dir / "customers.csv", index=False)
     print(f"Generated {N:,} records")
     print(f"Churn rate: {churned.mean():.1%}")
-    print(f"Saved → data/customers.csv")
+    print(f"Saved → {out_dir / 'customers.csv'}")
     return df
 
 if __name__ == "__main__":
